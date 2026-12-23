@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#800020">
+  <meta name="description" content="Explore the engagement memories of Swati and Ajinkya. A beautiful collection of moments celebrating their journey together.">
+
+  <title>Engagement Memories | Swati & Ajinkya</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ==============================
+       GLOBAL STYLING
+    ============================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #fffaf2;
+      font-family: 'Poppins', sans-serif;
+      color: #5c0612;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* ==============================
+       GOLD DECORATION
+    ============================== */
+
+    .gold-text {
+      background: linear-gradient(
+        135deg,
+        #bf953f,
+        #fcf6ba,
+        #b38728,
+        #fbf5b7
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .royal-header {
+      background:
+        radial-gradient(
+          ellipse at top,
+          rgba(212, 175, 55, 0.15),
+          transparent 65%
+        ),
+        linear-gradient(
+          180deg,
+          #fff0e8,
+          #fffaf2
+        );
+
+      border-bottom: 2px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .ornament {
+      color: #c69b35;
+      letter-spacing: 10px;
+    }
+
+    .gold-divider {
+      width: 180px;
+      height: 2px;
+      margin: 22px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #d4af37,
+        #fff0b0,
+        #d4af37,
+        transparent
+      );
+    }
+
+    /* ==============================
+       GALLERY GRID
+    ============================== */
+
+    .gallery-container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 45px 30px 70px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* ==============================
+       PHOTO CARDS
+    ============================== */
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+
+      padding: 7px;
+
+      background: linear-gradient(
+        145deg,
+        #fffdf7,
+        #fff5df,
+        #fffdf7
+      );
+
+      border: 2px solid #d4af37;
+      border-radius: 13px;
+
+      box-shadow:
+        0 8px 25px rgba(92, 6, 18, 0.12),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.15);
+
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+
+      box-shadow:
+        0 15px 35px rgba(92, 6, 18, 0.20);
+    }
+
+    .gallery-card img {
+      display: block;
+
+      width: 100%;
+      aspect-ratio: 3 / 2;
+
+      object-fit: cover;
+      object-position: center;
+
+      border-radius: 7px;
+
+      cursor: zoom-in;
+
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.035);
+    }
+
+    /* ==============================
+       LIGHTBOX
+    ============================== */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+
+      z-index: 9999;
+
+      display: none;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(20, 0, 5, 0.96);
+
+      padding: 60px 65px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      display: block;
+
+      max-width: 100%;
+      max-height: 80vh;
+
+      width: auto;
+      height: auto;
+
+      object-fit: contain;
+
+      border: 3px solid #d4af37;
+      border-radius: 8px;
+
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+    }
+
+    .lightbox-caption {
+      color: #f5e7b0;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #fff4d0;
+      background: rgba(128, 0, 32, 0.8);
+
+      border: 1px solid #d4af37;
+      border-radius: 50%;
+
+      width: 48px;
+      height: 48px;
+
+      font-size: 27px;
+      cursor: pointer;
+
+      transition: background 0.3s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: #a0002b;
+    }
+
+    .close-btn {
+      top: 20px;
+      right: 25px;
+      font-size: 32px;
+    }
+
+    .prev-btn {
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .next-btn {
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+
+    .footer {
+      background: linear-gradient(
+        180deg,
+        #fffaf2,
+        #f9e8d8
+      );
+
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    /* ==============================
+       RESPONSIVE DESIGN
+    ============================== */
+
+    @media (max-width: 1024px) {
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      .gallery-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-container {
+        padding: 30px 15px 50px;
+      }
+
+      .lightbox {
+        padding: 55px 15px;
+      }
+
+      .lightbox img {
+        max-height: 75vh;
+      }
+
+      .lightbox-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+      }
+
+      .prev-btn {
+        left: 5px;
+      }
+
+      .next-btn {
+        right: 5px;
+      }
+
+    }
+
+    @media (max-width: 420px) {
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .gallery-card {
+        padding: 5px;
+      }
+
+      .gallery-card img {
+        aspect-ratio: 3 / 2;
+      }
+
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ==============================
+       HEADER
+  ============================== -->
+
+  <header class="royal-header text-center py-12 px-4">
+
+    <a href="index.html"
+       class="font-cinzel text-xs font-bold uppercase tracking-widest text-red-900 hover:text-amber-700 transition">
+
+      ← Back to Wedding Invitation
+
+    </a>
+
+    <p class="font-script text-4xl md:text-5xl text-amber-700 mt-10">
+
+      A Beautiful Beginning
+
+    </p>
+
+    <h1 class="font-cinzel text-2xl sm:text-3xl md:text-5xl font-bold text-red-900 mt-4 tracking-wider">
+
+      OUR ENGAGEMENT MEMORIES
+
+    </h1>
+
+    <div class="ornament text-xl mt-5">
+
+      ✦ ❦ ✦
+
+    </div>
+
+    <div class="gold-divider"></div>
+
+    <p class="text-xs sm:text-sm text-gray-600 max-w-xl mx-auto leading-7 px-3">
+
+      Every picture holds a beautiful memory,
+      every smile tells a story, and every moment
+      marks the beginning of our forever.
+
+    </p>
+
+    <h2 class="font-script text-5xl md:text-6xl text-amber-700 mt-7">
+
+      Swati & Ajinkya
+
+    </h2>
+
+    <p class="font-cinzel text-xs text-red-900 tracking-[4px] mt-3">
+
+      TWO HEARTS · ONE BEAUTIFUL JOURNEY
+
+    </p>
+
+  </header>
+
+
+  <!-- ==============================
+       PHOTO GALLERY
+  ============================== -->
+
+  <main class="gallery-container">
+
+    <div class="text-center mb-10">
+
+      <p class="font-script text-3xl text-amber-700">
+
+        Our Special Moments
+
+      </p>
+
+      <h2 class="font-cinzel text-lg md:text-xl font-bold text-red-900 mt-2">
+
+        A LITTLE ALBUM OF LOVE
+
+      </h2>
+
+      <div class="gold-divider"></div>
+
+      <p class="text-xs text-gray-500 tracking-wider">
+
+        20 MEMORIES · COUNTLESS SMILES
+
+      </p>
+
+    </div>
+
+
+    <!-- 20 Engagement Photographs -->
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+        <img src="images/engagement1.jpg" alt="Swati and Ajinkya engagement memory 1" width="6048" height="4032" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement2.jpg" alt="Swati and Ajinkya engagement memory 2" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement3.jpg" alt="Swati and Ajinkya engagement memory 3" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement4.jpg" alt="Swati and Ajinkya engagement memory 4" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement5.jpg" alt="Swati and Ajinkya engagement memory 5" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement6.jpg" alt="Swati and Ajinkya engagement memory 6" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement7.jpg" alt="Swati and Ajinkya engagement memory 7" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement8.jpg" alt="Swati and Ajinkya engagement memory 8" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement9.jpg" alt="Swati and Ajinkya engagement memory 9" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement10.jpg" alt="Swati and Ajinkya engagement memory 10" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement11.jpg" alt="Swati and Ajinkya engagement memory 11" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement12.jpg" alt="Swati and Ajinkya engagement memory 12" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement13.jpg" alt="Swati and Ajinkya engagement memory 13" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement14.jpg" alt="Swati and Ajinkya engagement memory 14" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement15.jpg" alt="Swati and Ajinkya engagement memory 15" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement16.jpg" alt="Swati and Ajinkya engagement memory 16" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement17.jpg" alt="Swati and Ajinkya engagement memory 17" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement18.jpg" alt="Swati and Ajinkya engagement memory 18" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement19.jpg" alt="Swati and Ajinkya engagement memory 19" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/engagement20.jpg" alt="Swati and Ajinkya engagement memory 20" width="6048" height="4032" loading="lazy" decoding="async">
+      </div>
+
+    </div>
+
+
+    <!-- ==============================
+         CLOSING MESSAGE
+    ============================== -->
+
+    <div class="text-center mt-20">
+
+      <div class="ornament text-2xl mb-5">
+
+        ❦ ✦ ❦
+
+      </div>
+
+      <p class="font-script text-4xl md:text-5xl text-amber-700">
+
+        And so, our forever began...
+
+      </p>
+
+      <div class="gold-divider"></div>
+
+      <p class="font-cinzel text-xs tracking-[3px] text-red-900 mt-5">
+
+        WITH LOVE, SWATI & AJINKYA
+
+      </p>
+
+      <a href="index.html"
+         class="inline-block mt-9 bg-gradient-to-r from-red-950 to-red-800 text-yellow-100 font-cinzel text-xs tracking-widest px-8 py-4 rounded-full shadow-lg hover:brightness-110 transition">
+
+        BACK TO WEDDING INVITATION
+
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <!-- ==============================
+       IMAGE LIGHTBOX
+  ============================== -->
+
+  <div id="lightbox"
+       class="lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Engagement photo viewer"
+       aria-hidden="true">
+
+    <button class="lightbox-btn close-btn"
+            id="closeBtn"
+            aria-label="Close gallery">
+
+      ×
+
+    </button>
+
+    <button class="lightbox-btn prev-btn"
+            id="prevBtn"
+            aria-label="Previous photograph">
+
+      ‹
+
+    </button>
+
+    <div class="lightbox-content">
+
+      <img id="lightboxImage"
+           src=""
+           alt="Engagement photograph">
+
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+
+    </div>
+
+    <button class="lightbox-btn next-btn"
+            id="nextBtn"
+            aria-label="Next photograph">
+
+      ›
+
+    </button>
+
+  </div>
+
+
+  <!-- ==============================
+       JAVASCRIPT
+  ============================== -->
+
+  <script>
+
+    const galleryImages = Array.from(
+      document.querySelectorAll('.gallery-card img')
+    );
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    const closeBtn = document.getElementById('closeBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+    let previouslyFocused = null;
+
+
+    // OPEN IMAGE
+
+    function openLightbox(index) {
+
+      currentIndex = index;
+      previouslyFocused = document.activeElement;
+
+      showImage();
+
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+
+      document.body.style.overflow = 'hidden';
+
+      closeBtn.focus();
+
+    }
+
+
+    // DISPLAY IMAGE
+
+    function showImage() {
+
+      const selectedImage = galleryImages[currentIndex];
+
+      lightboxImage.src = selectedImage.src;
+      lightboxImage.alt = selectedImage.alt;
+
+      lightboxCaption.textContent =
+        `SWATI & AJINKYA · ${currentIndex + 1} / ${galleryImages.length}`;
+
+    }
+
+
+    // NEXT IMAGE
+
+    function nextImage() {
+
+      currentIndex =
+        (currentIndex + 1) % galleryImages.length;
+
+      showImage();
+
+    }
+
+
+    // PREVIOUS IMAGE
+
+    function previousImage() {
+
+      currentIndex =
+        (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+
+      showImage();
+
+    }
+
+
+    // CLOSE LIGHTBOX
+
+    function closeLightbox() {
+
+      lightbox.classList.remove('active');
+
+      lightbox.setAttribute('aria-hidden', 'true');
+
+      lightboxImage.src = '';
+
+      document.body.style.overflow = '';
+
+      if (previouslyFocused) {
+        previouslyFocused.focus();
+      }
+
+    }
+
+
+    // CLICK EVENTS
+
+    galleryImages.forEach((img, index) => {
+
+      img.addEventListener('click', () => {
+
+        openLightbox(index);
+
+      });
+
+    });
+
+
+    nextBtn.addEventListener('click', nextImage);
+
+    prevBtn.addEventListener('click', previousImage);
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+
+    // CLOSE WHEN CLICKING OUTSIDE PHOTO
+
+    lightbox.addEventListener('click', (event) => {
+
+      if (event.target === lightbox) {
+
+        closeLightbox();
+
+      }
+
+    });
+
+
+    // KEYBOARD NAVIGATION
+
+    document.addEventListener('keydown', (event) => {
+
+      if (!lightbox.classList.contains('active')) return;
+
+      if (event.key === 'Escape') {
+
+        closeLightbox();
+
+      }
+
+      if (event.key === 'ArrowRight') {
+
+        nextImage();
+
+      }
+
+      if (event.key === 'ArrowLeft') {
+
+        previousImage();
+
+      }
+
+    });
+
+
+    // TOUCH SWIPE SUPPORT
+
+    let touchStartX = 0;
+
+    lightbox.addEventListener('touchstart', (event) => {
+
+      touchStartX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+
+    lightbox.addEventListener('touchend', (event) => {
+
+      const touchEndX = event.changedTouches[0].screenX;
+      const difference = touchEndX - touchStartX;
+
+      if (Math.abs(difference) < 50) return;
+
+      if (difference < 0) {
+        nextImage();
+      } else {
+        previousImage();
+      }
+
+    }, { passive: true });
+
+  </script>
+
+</body>
+</html>

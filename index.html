@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shubh Vivah - Swati & Ajinkya</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config (inline – required right after CDN) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vermilion: '#8B0000',
+            royalCrimson: '#5C0612',
+            royalRed: '#800020',
+            deepGold: '#D4AF37',
+            brightGold: '#FFD700',
+            marigold: '#FF9933',
+            saffron: '#FF7722',
+            ivoryCream: '#FFFDF5',
+            sandstone: '#F7E7CE'
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            rozha: ['Rozha One', 'serif'],
+            yatra: ['Yatra One', 'cursive'],
+            script: ['Great Vibes', 'cursive'],
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Great+Vibes&family=Rozha+One&family=Yatra+One&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans text-gray-800 bg-[#FFFDF5] relative overflow-x-hidden">
+
+  <!-- Background Music (Full Song) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="wedding-song.mp3" type="audio/mpeg">
+    <!-- Optional OGG source -->
+    <!-- <source src="wedding-song.ogg" type="audio/ogg"> -->
+  </audio>
+
+  <!-- Toran Top Decorative Bar -->
+  <div class="toran-border sticky top-0 z-40"></div>
+
+  <!-- Interactive Canvas for Floating Marigold & Rose Petals -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Floating Audio & Petal Animation Controls -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3 items-end">
+    <button id="petalToggleBtn" onclick="togglePetals()"
+      class="w-11 h-11 rounded-full bg-white text-saffron border-2 border-deepGold shadow-2xl flex items-center justify-center hover:bg-amber-50 transition transform hover:scale-110"
+      title="Toggle Falling Petals">
+      <i id="petalIcon" class="fa-solid fa-spa text-lg"></i>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <span id="musicStatus"
+        class="hidden md:inline-block bg-royalCrimson text-brightGold text-xs font-cinzel px-3 py-1 rounded-full shadow border border-deepGold transition-opacity duration-300 opacity-0">
+        Wedding Song
+      </span>
+      <button id="musicToggleBtn" onclick="toggleAudio()"
+        class="w-14 h-14 rounded-full bg-royalRed text-brightGold border-2 border-brightGold shadow-2xl flex items-center justify-center hover:bg-royalCrimson transition transform hover:scale-105"
+        title="Play Wedding Song">
+        <i id="musicIcon" class="fa-solid fa-compact-disc text-xl animate-spin-slow"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav
+    class="sticky top-2 z-30 bg-royalCrimson/95 backdrop-blur-md border-b-2 border-deepGold shadow-lg mx-2 md:mx-6 rounded-2xl">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#" class="font-cinzel text-xl md:text-2xl font-bold gold-text flex items-center gap-2">
+        <span>卐</span> <span>A & S</span> <span>卐</span>
+      </a>
+      <div class="hidden md:flex space-x-6 font-cinzel tracking-wider text-xs uppercase font-semibold text-brightGold">
+        <a href="#shloka" class="hover:text-white transition">Shloka</a>
+        <a href="#couple" class="hover:text-white transition">Groom & Bride</a>
+        <a href="#rituals" class="hover:text-white transition">Rituals / Events</a>
+        <a href="#venue" class="hover:text-white transition">Venue & Muhurat</a>
+        <a href="#family" class="hover:text-white transition">Family Blessings</a>
+        <a href="#little-ones" class="hover:text-white transition">Tiny Voices</a>
+
+      </div>
+      <a href="gallery.html"
+   class="bg-gradient-to-r from-deepGold to-brightGold text-royalCrimson font-cinzel text-xs font-bold uppercase px-4 py-2 rounded-full shadow hover:brightness-110 transition">
+   Engagement Gallery
+</a>
+    </div>
+  </nav>
+
+  <!-- HERO / SHLOKA SECTION -->
+  <section id="shloka"
+    class="relative min-h-[92vh] flex items-center justify-center text-center px-4 py-12 royal-red-bg text-white overflow-hidden mandap-pattern">
+
+    <div class="absolute top-4 left-4 text-brightGold/20 text-6xl pointer-events-none select-none">🪔</div>
+    <div class="absolute top-4 right-4 text-brightGold/20 text-6xl pointer-events-none select-none">🪔</div>
+
+    <div
+      class="max-w-3xl mx-auto z-10 space-y-6 bg-royalCrimson/80 p-6 md:p-12 rounded-3xl border-2 border-deepGold shadow-2xl relative">
+
+      <div
+  class="w-24 h-24 mx-auto rounded-full bg-gradient-to-b from-brightGold to-deepGold p-1 shadow-2xl flex items-center justify-center">
+
+  <div
+    class="w-full h-full rounded-full bg-royalCrimson flex items-center justify-center overflow-hidden">
+
+    <img
+      src="ganesha.png"
+      alt="Lord Ganesha"
+      class="w-full h-full object-cover scale-120"
+    />
+
+  </div>
+</div>
+
+      <div class="space-y-2">
+        <p class="font-yatra text-gold-text text-lg md:text-2xl tracking-wide">|| श्री गणेशाय नमः ||</p>
+        <p class="font-yatra text-gold-text text-lg md:text-2xl tracking-wide">|| श्री कुलस्वामिनी प्रसन्न ||</p>
+
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-brightGold to-transparent mx-auto my-2"></div>
+        <p class="font-serif italic text-amber-200 text-xs md:text-sm max-w-lg mx-auto leading-relaxed px-4">
+          "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
+        </p>
+        <p class="text-[11px] font-sans text-amber-100/70 tracking-wider">
+          
+        </p>
+      </div>
+
+      <div class="inline-block border-y border-deepGold/60 py-1.5 px-8">
+        <p class="font-cinzel uppercase tracking-[0.25em] text-xs md:text-sm text-brightGold font-semibold">Subh Vivah
+          Invitation</p>
+      </div>
+
+      <h1 class="font-rozha text-4xl md:text-6xl text-white tracking-wide my-2 leading-tight">
+        स्वाती <span class="gold-text font-script text-4xl md:text-6xl font-normal">&amp;</span> अजिंक्य
+      </h1>
+
+      <p class="font-sans text-xs md:text-sm text-amber-100 max-w-md mx-auto tracking-wide">
+      शिव-शक्तीच्या मिलापप्रमाणे, साताजन्माची ही गाठ जुळवावी, </br>
+      सुख-दुःखाच्या प्रत्येक वळणावर,एकमेकांची साथ मिळवावी...  </br>
+      स्वाती व अजिंक्य यांच्या लग्नसोहळ्याचे हे स्नेहनिमंत्रण,</br>
+      शुभाशीर्वाद देण्यासाठी नक्की यावे हेच आमचे आग्रहाचे निमंत्रण!</br>
+      </p>
+
+      <div class="pt-4 border-t border-deepGold/40 mt-6">
+        <p class="font-cinzel text-xs tracking-widest uppercase text-brightGold mb-3">Countdown to Auspicious Vivah
+          Muhurat</p>
+        <div class="grid grid-cols-4 gap-2 md:gap-4 max-w-md mx-auto">
+          <div class="bg-royalRed/90 p-3 rounded-xl border border-deepGold/50 text-center shadow">
+            <span id="days" class="block font-cinzel text-xl md:text-3xl font-bold text-brightGold">00</span>
+            <span class="text-[10px] text-amber-200 font-sans tracking-wider uppercase">Days</span>
+          </div>
+          <div class="bg-royalRed/90 p-3 rounded-xl border border-deepGold/50 text-center shadow">
+            <span id="hours" class="block font-cinzel text-xl md:text-3xl font-bold text-brightGold">00</span>
+            <span class="text-[10px] text-amber-200 font-sans tracking-wider uppercase">Hours</span>
+          </div>
+          <div class="bg-royalRed/90 p-3 rounded-xl border border-deepGold/50 text-center shadow">
+            <span id="minutes" class="block font-cinzel text-xl md:text-3xl font-bold text-brightGold">00</span>
+            <span class="text-[10px] text-amber-200 font-sans tracking-wider uppercase">Mins</span>
+          </div>
+          <div class="bg-royalRed/90 p-3 rounded-xl border border-deepGold/50 text-center shadow">
+            <span id="seconds" class="block font-cinzel text-xl md:text-3xl font-bold text-brightGold">00</span>
+            <span class="text-[10px] text-amber-200 font-sans tracking-wider uppercase">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-wrap justify-center gap-4">
+        <a href="#rsvp"
+          class="bg-gradient-to-r from-brightGold to-deepGold text-royalCrimson font-cinzel font-bold text-xs uppercase tracking-widest px-7 py-3 rounded-full shadow-xl hover:brightness-110 transition transform hover:-translate-y-0.5">
+          Send Blessings
+        </a>
+        <button onclick="downloadInvitationCard()"
+          class="bg-transparent text-brightGold border border-brightGold hover:bg-brightGold/10 font-cinzel font-semibold text-xs uppercase tracking-widest px-6 py-3 rounded-full transition">
+          <i class="fa-solid fa-download mr-2"></i> Save Invitation
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDE & GROOM SECTION -->
+  <section id="couple" class="py-20 px-4 bg-[#FFFDF5] relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="font-script text-3xl text-saffron block">With the blessings of ancestors & elders</span>
+        <h2 class="font-cinzel text-3xl md:text-4xl text-royalRed uppercase tracking-widest font-bold">The Bride & Groom
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-transparent via-deepGold to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-stretch">
+        <!-- Bride Card -->
+        <div
+          class="glass-card p-8 rounded-3xl border-2 border-deepGold/40 text-center relative shadow-lg flex flex-col justify-between">
+          <div
+            class="absolute -top-5 left-1/2 -translate-x-1/2 bg-marigold text-white font-cinzel text-xs uppercase px-4 py-1 rounded-full font-bold shadow">
+            Ayushmati (Bride)
+          </div>
+          <div class="pt-4">
+            <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-deepGold mb-4 shadow-md">
+              <img src="Swati.jpg"
+                alt="Bride Ananya" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-rozha text-3xl text-royalCrimson mb-1">चि. सौ. कां. स्वाती
+</h3>
+</br>
+            <p class="text-xs font-cinzel text-saffron font-bold uppercase tracking-wider mb-4">
+               कै. देवरावजी इटनकर यांची नात व </br>
+              सौ. शीला व श्री. गंगासागर सदाशिव वंजारी </br>
+              यांची सुकन्या, रा. वाठोडा, जि. नागपूर </br>
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-deepGold/30 text-xs text-gray-500 font-sans">
+            📍 Residence: Wathoda, Nagpur, India
+          </div>
+        </div>
+
+        <!-- Groom Card -->
+        <div
+          class="glass-card p-8 rounded-3xl border-2 border-deepGold/40 text-center relative shadow-lg flex flex-col justify-between">
+          <div
+            class="absolute -top-5 left-1/2 -translate-x-1/2 bg-royalRed text-brightGold font-cinzel text-xs uppercase px-4 py-1 rounded-full font-bold shadow">
+            Ayushman (Groom)
+          </div>
+          <div class="pt-4">
+            <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-deepGold mb-4 shadow-md">
+              <img src="Ajinkya.jpg"
+                alt="Groom Rohan" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-rozha text-3xl text-royalCrimson mb-1">चि. अजिंक्य
+</h3>
+            </br>
+            <p class="text-xs font-cinzel text-saffron font-bold uppercase tracking-wider mb-4">
+              कै. तुळशीराम बढेकर यांचा नातू व </br>
+              सौ. शीला व श्री. ज्ञानेश्वर बढेकर यांचा सुपुत्र, </br>
+              हुडकेश्वर, जि. नागपूर </br>
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-deepGold/30 text-xs text-gray-500 font-sans">
+            📍 Residence: Tajeshwar Nagar, Nagpur, India
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUALS SECTION -->
+  <section id="rituals" class="py-20 px-4 bg-rose-50/60 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="font-script text-3xl text-saffron block">Sacred Ceremonies</span>
+        <h2 class="font-cinzel text-3xl md:text-4xl text-royalRed uppercase tracking-widest font-bold">Vivah Karyakram
+        </h2>
+        <p class="text-xs text-gray-600 tracking-widest uppercase font-sans mt-2">Join us for the multi-day auspicious
+          rituals</p>
+        <div class="w-20 h-1 bg-gradient-to-r from-transparent via-deepGold to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Day 1 -->
+        <div
+          class="bg-amber-50 rounded-3xl p-6 border-2 border-amber-300 shadow-lg relative flex flex-col justify-between hover:shadow-xl transition">
+          <div
+            class="absolute -top-4 left-6 bg-amber-400 text-royalCrimson font-cinzel text-xs font-bold px-3 py-1 rounded-full uppercase border border-amber-500">
+            Day 1 • February 8, 2027
+          </div>
+          <div class="pt-4">
+            <div class="text-4xl mb-3 text-amber-600">🎵</div>
+            <h3 class="font-rozha text-2xl text-amber-900 mb-1">Sangeet &amp; Mehendi</h3>
+            <p class="text-xs font-cinzel font-bold text-amber-700 uppercase mb-4">Dancing & Henna Ceremony</p>
+            <div class="space-y-3 text-sm text-gray-700 font-sans">
+              <p><i class="fa-regular fa-clock text-amber-600 mr-2"></i><strong>Time:</strong> 10:00 AM Onwards</p>
+              <p><i class="fa-solid fa-shirt text-amber-600 mr-2"></i><strong>Dress Code:</strong> Traditional / Ethnic</p>
+              <p class="text-xs text-gray-600 italic border-t border-amber-200/60 pt-3">
+                  A night filled with dance performances, musical celebrations followed by intricate Mehendi designs and folk songs.              </p>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-3 text-center bg-white/70 rounded-xl py-2 text-xs font-cinzel text-amber-800 font-bold border border-amber-200">
+            Venue: Home
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div
+          class="bg-amber-950 text-white rounded-3xl p-6 border-2 border-brightGold shadow-xl relative flex flex-col justify-between hover:shadow-2xl transition">
+          <div
+            class="absolute -top-4 left-6 bg-gradient-to-r from-brightGold to-deepGold text-royalCrimson font-cinzel text-xs font-bold px-3 py-1 rounded-full uppercase">
+            Day 2 • February 9, 2027
+          </div>
+          <div class="pt-4">
+            <div class="text-4xl mb-3 text-brightGold">🌼</div>
+            <h3 class="font-rozha text-2xl gold-text mb-1">Haldi</h3>
+            <p class="text-xs font-cinzel font-bold text-amber-300 uppercase mb-4">Ubtan & haldi ceremony</p>
+            <div class="space-y-3 text-sm text-amber-100 font-sans">
+              <p><i class="fa-regular fa-clock text-brightGold mr-2"></i><strong>Time:</strong> 7:00 PM Onwards</p>
+              <p><i class="fa-solid fa-shirt text-brightGold mr-2"></i><strong>Dress Code:</strong> Indo-Western / South Indian</p>
+              <p class="text-xs text-amber-200/80 italic border-t border-amber-800/80 pt-3">
+                Application of auspicious turmeric paste followed by DJ.
+              </p>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-3 text-center bg-royalCrimson/80 rounded-xl py-2 text-xs font-cinzel text-brightGold font-bold border border-deepGold">
+            Venue: Home
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div
+          class="bg-royalCrimson text-white rounded-3xl p-6 border-2 border-brightGold shadow-xl relative flex flex-col justify-between hover:shadow-2xl transition">
+          <div
+            class="absolute -top-4 left-6 bg-brightGold text-royalCrimson font-cinzel text-xs font-bold px-3 py-1 rounded-full uppercase">
+            Day 3 • February 10, 2027
+          </div>
+          <div class="pt-4">
+            <div class="text-4xl mb-3 text-brightGold">🔥</div>
+            <h3 class="font-rozha text-2xl gold-text mb-1">Baraat &amp; Subh Phere</h3>
+            <p class="text-xs font-cinzel font-bold text-amber-300 uppercase mb-4">Main Wedding & Saptapadi</p>
+            <div class="space-y-3 text-sm text-amber-100 font-sans">
+              <p><i class="fa-regular fa-clock text-brightGold mr-2"></i><strong>Saptapadi:</strong> 4:00 PM</p>
+              <p><i class="fa-solid fa-om text-brightGold mr-2"></i><strong>Vivah Muhurat:</strong> 07:05 PM (Godhuli
+                Vela)</p>
+              <p><i class="fa-solid fa-shirt text-brightGold mr-2"></i><strong>Dress Code:</strong> Royal Traditional
+                Indian / Indo-Western(night)  </p>
+              <p class="text-xs text-amber-200/80 italic border-t border-amber-800/80 pt-3">
+                Sacred 7 Phere around the Agni Mandap, Welcome of groom's procession, Varmala exchange, and Vidai.
+              </p>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-3 text-center bg-royalRed rounded-xl py-2 text-xs font-cinzel text-brightGold font-bold border border-deepGold">
+            Venue: Omkar Celebration Hall & Lawn
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE SECTION -->
+  <section id="venue" class="py-20 px-4 bg-[#FFFDF5] border-t border-deepGold/30">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-script text-3xl text-saffron block">Venue Details</span>
+        <h2 class="font-cinzel text-3xl md:text-4xl text-royalRed uppercase tracking-widest font-bold">The Royal
+          Destination</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-stretch">
+        <div class="glass-card p-8 rounded-3xl border-2 border-deepGold/40 flex flex-col justify-between shadow-lg">
+          <div>
+            <div
+              class="inline-block bg-royalRed text-brightGold font-cinzel text-[10px] uppercase font-bold px-3 py-1 rounded-full mb-3">
+              place
+            </div>
+            <h3 class="font-rozha text-3xl text-royalCrimson mb-2">Omkar Celebration Hall & Lawn</h3>
+            <p class="text-sm text-gray-700 mb-6 font-sans">
+              <i class="fa-solid fa-location-dot text-saffron mr-2"></i>3/4, Mankapur Ring Rd, Dighori, Nagpur, Maharashtra 440034
+            </p>
+
+            <div class="space-y-4 text-xs md:text-sm text-gray-700 font-sans">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-utensils text-saffron mt-1"></i>
+                <div>
+                  <strong class="block font-cinzel text-royalRed">Pure Vegetarian Feast</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-deepGold/30">
+            <a href="https://share.google/9NlYaslaUE1B8cjdU" target="_blank" rel="noopener"
+              class="block text-center bg-gradient-to-r from-royalRed to-royalCrimson text-brightGold font-cinzel font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow hover:brightness-110 transition">
+              <i class="fa-solid fa-map-location-dot mr-2"></i> Get Map Directions
+            </a>
+          </div>
+        </div>
+
+        <div class="relative min-h-[300px] rounded-3xl overflow-hidden shadow-lg border-2 border-deepGold/40">
+  <iframe
+    title="Wedding Venue Map"
+    class="w-full h-[320px] border-0"
+    src="https://www.google.com/maps?q=Omkar+Celebration+Hall+%26+Lawn,+Nagpur&output=embed"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+      </div>
+    </div>
+  </section>
+
+
+   
+<!-- FAMILY WELCOME SECTION -->
+<section id="family" class="py-20 px-4 bg-[#FFFDF5] relative overflow-hidden family-welcome">
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-12">
+      <span class="font-script text-3xl md:text-4xl text-saffron block mb-2">
+        Subh Aagman
+      </span>
+
+      <h2 class="font-cinzel text-2xl md:text-4xl text-royalRed uppercase tracking-widest font-bold">
+        Yours Sincerely & Eagerly Welcoming
+      </h2>
+
+    </div>
+
+    <!-- Welcome Card -->
+    <div class="glass-card p-7 md:p-12 rounded-3xl shadow-xl border-2 border-deepGold/50 welcome-card">
+
+      <div class="text-3xl text-saffron mb-5">❦</div>
+
+      <!-- Main Family -->
+      <div class="mb-8">
+        <h3 class="font-yatra text-2xl md:text-3xl text-royalCrimson mb-4">
+          आपले कृपाभिलाषी
+        </h3>
+
+        <div class="font-yatra text-lg md:text-xl text-gray-800 leading-loose">
+          <p>श्री. गंगासागर वंजारी व सौ. शीला वंजारी</p>
+          <p>कु. श्वेता गंगासागर वंजारी</p>
+          <p>कु. सृष्टी गंगासागर वंजारी</p>
+        </div>
+      </div>
+
+      <div class="welcome-divider">
+        <span>❀</span>
+      </div>
+
+      <!-- Welcoming Family -->
+      <div class="mt-8">
+        <h3 class="font-yatra text-2xl md:text-3xl text-royalCrimson mb-5">
+          स्वागतोत्सुक
+        </h3>
+
+        <div class="font-yatra text-base md:text-lg text-gray-800 leading-loose space-y-1">
+          <p>श्रीमती सुमनबाई गिरीपुंजे</p>
+          <p>श्री. अशोकजी कापसे — सौ. अनिता कापसे</p>
+          <p>श्री. प्रभाकर गिरीपुंजे — सौ. रंजना गिरीपुंजे</p>
+          <p>श्री. रमेशराव पिसे — सौ. वनिता पिसे</p>
+          <p>श्री. तुळशीरामजी आष्टनकर — सौ. सविता आष्टनकर</p>
+          <p>श्री. वेदानजी इटनकर — सौ. पुष्पा इटनकर</p>
+          <p>श्री. अंकुशजी इटनकर — सौ. वर्षा इटनकर</p>
+          <p>श्री. लहूजी इटनकर — सौ. आरती इटनकर</p>
+          <p>श्री. रामाजी पडोळे — सौ. माया पडोळे</p>
+          <p>श्री. धनराजजी करवतकर — सौ. छाया करवतकर</p>
+        </div>
+
+        <p class="font-yatra text-lg md:text-xl font-bold text-royalRed mt-6">
+          आणि समस्त वंजारी परिवार...
+        </p>
+      </div>
+
+      <div class="text-3xl text-saffron mt-7">❦</div>
+
+    </div>
+  </div>
+</section>
+
+
+  
+<!-- LITTLE ONES INVITATION SECTION -->
+<section id="little-ones" class="py-20 px-4 bg-rose-50/60 relative overflow-hidden little-ones-section">
+
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-12">
+      <span class="font-script text-3xl md:text-4xl text-saffron block mb-2">
+        A Special Invitation from Our Little Ones ❤️
+      </span>
+
+      <h2 class="font-cinzel text-3xl md:text-4xl text-royalRed uppercase tracking-widest font-bold">
+        Little Hearts, Big Invitations!
+      </h2>
+
+      
+
+      <p class="font-sans text-sm md:text-base text-gray-600 mt-5 italic">
+        Tiny voices, endless love, and a heartfelt invitation!
+      </p>
+    </div>
+
+    <!-- Children's Invitation Card -->
+    <div class="glass-card p-7 md:p-12 rounded-3xl shadow-xl border-2 border-deepGold/50 little-ones-card">
+
+       <div class="mb-8">
+          <h3 class="font-yatra text-xl md:text-2xl text-royalCrimson mb-3">माझ्या <b>आत्याच्या</b> लग्नाला यायचं बरं का... अंजली</h3>
+        </div>
+        <div class="mb-8">
+          <h3 class="font-yatra text-xl md:text-2xl text-royalCrimson mb-3">माझ्या <b>मावशीच्या</b> लग्नाला यायचं बरं का... आचल</h3>
+        </div>
+         <div class="mb-8">
+          <h3 class="font-yatra text-xl md:text-2xl text-royalCrimson mb-3">माझ्या <b>ताईच्या</b> लग्नाला यायचं बरं का...</h3>
+          <h3 class="font-yatra text-xl md:text-2xl text-royalCrimson mb-3">प्रदीप, यश, पियुष, मनाली, पूर्वी, देवांश</h3>
+        </div>
+
+      <div class="welcome-divider mt-8">
+        <span>❀</span>
+      </div>
+
+      <p class="font-script text-2xl md:text-3xl text-saffron mt-5">
+        With lots of love & little smiles!
+      </p>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- INVITATION CARD MODAL -->
+  <div id="invitationCardModal"
+    class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div
+      class="bg-royalCrimson text-brightGold max-w-lg w-full rounded-3xl p-8 text-center shadow-2xl border-4 border-deepGold relative mandap-pattern">
+      <button onclick="closeInvitationModal()" class="absolute top-4 right-4 text-brightGold hover:text-white text-2xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-3xl mb-2">🐘</div>
+      <p class="font-yatra text-brightGold text-lg mb-1">|| श्री गणेशाय नमः ||</p>
+      <h3 class="font-rozha text-3xl text-white mb-2">SHUBH VIVAH PATRIKA</h3>
+      <div class="w-24 h-0.5 bg-brightGold mx-auto my-3"></div>
+
+      <p class="font-script text-3xl text-amber-200">Swati &amp; Ajinkya</p>
+      <p class="font-cinzel text-xs text-amber-100 uppercase tracking-widest my-3">
+        Saturday, 20th June 2026<br>
+        The Raj Palace Resort, Jaipur
+      </p>
+
+      <div
+        class="bg-royalRed/90 p-4 rounded-xl border border-deepGold/60 my-4 text-xs font-sans text-amber-100 leading-relaxed">
+        <p class="font-bold font-cinzel text-brightGold mb-1">SPECIAL INVITEE PASS</p>
+        This card serves as a digital entry pass for all ceremonies. Please present at the venue reception.
+      </div>
+
+      <div class="flex gap-3 justify-center pt-2">
+        <button onclick="window.print()"
+          class="bg-gradient-to-r from-brightGold to-deepGold text-royalCrimson font-cinzel font-bold text-xs uppercase px-6 py-2.5 rounded-full shadow hover:brightness-110">
+          <i class="fa-solid fa-print mr-1"></i> Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP CONFIRMATION MODAL -->
+  <div id="rsvpModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl p-8 text-center shadow-2xl border-2 border-deepGold">
+      <div
+        class="w-16 h-16 bg-amber-100 text-royalRed rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+        🙏
+      </div>
+      <h3 class="font-rozha text-2xl text-royalCrimson mb-2">Pranam &amp; Dhanyawad!</h3>
+      <p id="rsvpModalMessage" class="text-sm text-gray-700 font-sans mb-6">Your blessings & response have been
+        registered with love.</p>
+      <button onclick="closeRsvpModal()"
+        class="bg-royalRed text-brightGold font-cinzel font-bold text-xs uppercase tracking-widest px-8 py-3 rounded-full shadow hover:bg-royalCrimson">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-royalCrimson text-brightGold py-10 border-t-2 border-deepGold text-center text-xs">
+    <div class="max-w-4xl mx-auto px-4 space-y-3 font-cinzel">
+      <p class="text-lg">|| ॐ नमः शिवाय ||</p>
+      <p class="font-script text-3xl text-white">Swati &amp; Ajinkya</p>
+      <p class="tracking-widest text-[10px] text-amber-200/80 uppercase">February 10 - 02, 2027 • Nagpur, Maharashra</p>
+      <p class="text-[10px] text-amber-100/50 pt-2 font-sans">Crafted with devotion for an authentic Shubh Vivah
+        experience.</p>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+
+</html>
